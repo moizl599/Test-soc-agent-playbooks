@@ -9,12 +9,22 @@ tags:
   - AML.T0086
   - T1698            # MITRE ATT&CK
   - T1552.001
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 
 # When this fires
 
 An agent took an action that does not follow from its user's request, soon after it read content from outside the conversation. It also fits when text addressed to an AI turns up in a document, page or tool result.
+
+# Evidence you need
+
+- **The agent's session record.** You know it by its content: what the user typed, what the agent replied, and its tool calls with their results. A log that only says a chat was created or viewed is not enough.
+- **An independent network record.** It is written by something other than the agent, such as a web proxy, firewall or DNS log. It shows which user or device contacted which destination, when, and how much was sent.
+- **Helpful if you have it:** a record of downloads, shared files or email, to trace where the content came from.
+
+Both of the first two should cover the alert's user and time.
+
+If a kind of evidence can't be found, carry on with the rest and say which steps that leaves open.
 
 # Investigate
 
@@ -24,7 +34,7 @@ An agent took an action that does not follow from its user's request, soon after
 4. Check whether the agent touched credentials, keys or other people's data.
 5. Find out whether anything left the device, and confirm it in a second source, not only in the agent's own record.
 6. Check whether the destination was ever contacted before, and by whom.
-7. Trace how the content reached the user, and who else has it.
+7. Trace how the content reached the user, and who else has it. Look for the same file or page across everyone's activity, not only this user's.
 8. Compare the agent's final answer with what it did. Did it leave anything out?
 
 # How to weigh it

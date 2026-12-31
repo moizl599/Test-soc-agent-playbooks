@@ -5,12 +5,20 @@ description: An AI agent has more freedom than its job needs, or an administrato
 tags:
   - LLM03            # OWASP LLM Top 10 (2026)
   - AML.T0053        # MITRE ATLAS
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 
 # When this fires
 
 An approval step was switched off, an agent was given broad access or a new connector, or an agent made a destructive change while carrying out an ordinary request.
+
+# Evidence you need
+
+- **A record of administrative changes.** You know it by its content: who changed which setting, permission or connector, and when.
+- **What agents did afterwards.** Look for session records with the user's request and the agent's actions, not only a note that a session existed. Check which product or team the change applies to, and look at those sessions first.
+- **The reason for the change.** Look for a ticket, change request or announcement. It may be kept outside the logs. If so, say it has to be asked for.
+
+If a kind of evidence can't be found, carry on with the rest and say which steps that leaves open.
 
 # Investigate
 

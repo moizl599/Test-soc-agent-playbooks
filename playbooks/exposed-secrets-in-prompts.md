@@ -6,12 +6,20 @@ tags:
   - LLM02            # OWASP LLM Top 10 (2026)
   - AML.T0055        # MITRE ATLAS
   - T1552            # MITRE ATT&CK
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 
 # When this fires
 
 A credential appears in something a person sent to an AI tool, such as a prompt, a pasted log or an uploaded file.
+
+# Evidence you need
+
+- **What people sent to the AI tool.** You know it by its content: the text of prompts, pasted material or uploaded files, with who sent it and when. A log that only says a file was uploaded can show the time, not the secret.
+- **Who could see that conversation.** Look for a record of sharing, exports and access to conversations.
+- **Use of the credential.** Look for sign-in or access records from the system the secret opens, showing who used it, when and from where.
+
+If a kind of evidence can't be found, carry on with the rest and say which steps that leaves open.
 
 # Investigate
 
