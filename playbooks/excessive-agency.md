@@ -23,22 +23,24 @@ If a kind of evidence can't be found, carry on with the rest and say which steps
 # Investigate
 
 1. Establish what changed, who changed it and who it affects.
-2. Look for a reason: a ticket, a project or an announcement.
-3. List what the agent can now do that it could not do before.
+2. Look for a reason: a ticket, a project or an announcement. If there is no such record, say the person who made the change has to be asked.
+3. List what the agent can now do that it could not do before. If no record spells it out, work it out from the change itself: what used to need a person's approval?
 4. Check what agents have actually done since the change, above all anything that deletes, sends or spends.
-5. Compare each of those actions with the request behind it. Did the agent go further than it was asked?
-6. Check whether the person who made the change normally makes changes like this.
+5. Compare each of those actions with the request behind it, for every user and not only the most striking one. Did the agent go further than it was asked?
+6. Check whether the person who made the change normally makes changes like this. What else have they changed?
 
 # How to weigh it
 
 | Findings | Reading |
 |---|---|
 | Planned change by the usual administrator, nothing unusual since | Benign. Note it |
-| Broad access with no stated reason, and no misuse | Medium. Ask for the reason |
+| Broad access with no stated reason, and no misuse linked to it | Medium. Ask for the reason |
 | An agent went beyond its request and caused damage that can be undone | High |
 | Damage that cannot be undone, or a change nobody will own | Critical |
 
-If the agent acted on text it had read, not on its user's request, use the prompt injection playbook instead.
+Judge the change this alert is about. Step 4 may turn up a different incident, such as an agent that acted on text it had read. Unless the evidence links it to this change, for example because it happened in the product and under the setting that changed, it is a separate lead: report it with the user, time and playbook that fits, and leave it out of this verdict and severity. A lead can be more urgent than this alert, so say so if it is.
+
+Use the prompt injection playbook instead only if the alert itself is about an agent that acted on text it had read.
 
 # Output format
 
