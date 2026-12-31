@@ -13,7 +13,7 @@ No specific playbook matches the alert. Before you use this one, compare the ale
 
 # Evidence you need
 
-- **The record behind the alert.** Find the source that holds the event itself. You know it by its content: the same user, device, address or time as the alert.
+- **The record behind the alert.** Find the source that holds the event itself. You know it by its content: the same user, device, address or time as the alert. Let the alert's source guide you. The event may be logged by the application where it happened, not by a central sign-in, network or device log.
 - **A second, independent record.** Look for something written by a different system that covers the same user or device at the same time.
 - **What normal looks like.** Use earlier activity by the same user, device or system, from either source.
 
@@ -22,7 +22,7 @@ If a kind of evidence can't be found, carry on with the rest and say which steps
 # Investigate
 
 1. State what the alert claims, in one sentence. List the people, devices, addresses and times it names.
-2. Find the original event. Does it say what the alert says?
+2. Find the original event before anything else. Does it say what the alert says? If it isn't where you expected, widen the search to other systems. If you still can't find it, don't study other people's events in its place: say so, ask which system raised the alert, and go to step 9.
 3. Build a short timeline of what the same user or device did before and after it.
 4. Compare it with normal. Has this happened before, and does it happen to others?
 5. Look for the most likely innocent explanation, and check whether the evidence supports it.
@@ -37,6 +37,7 @@ If a kind of evidence can't be found, carry on with the rest and say which steps
 |---|---|
 | An innocent explanation fits all the evidence | Low |
 | Unusual, with no sign of harm | Medium |
+| The original event can't be found | Keep the alert's own severity, with Low confidence |
 | Signs of harm in one source | High |
 | Signs of harm confirmed in a second source | High, and mark it urgent |
 
